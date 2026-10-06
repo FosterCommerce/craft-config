@@ -16,7 +16,7 @@ class LogTarget extends PsrTarget
 	 *
 	 * If the function returns `false`, the message will be excluded from the log.
 	 *
-	 * @var ?callable(string[]): bool
+	 * @var ?callable(array<int, mixed>): bool
 	 */
 	public $filterFn;
 

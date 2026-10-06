@@ -224,7 +224,10 @@ These exclusions do not affect error logs. Errors from these categories still go
 
 #### Error Logs Ignored by Default
 
-The error stream ignores messages containing `User is not authorized to perform this action`.
+The error stream ignores messages containing:
+
+- `User is not authorized to perform this action`
+- `Invalid element UUID: `, which the control panel's element editor triggers when the element it has open was deleted or its draft discarded
 
 It also ignores this category:
 
@@ -239,7 +242,7 @@ When `REMOTE_LOGGING_INCLUDE_EXTRA_ERROR_CATEGORIES=true`, the error stream also
 
 You can add category exclusions or filter messages by their contents. The default exclusions stay in place unless you pass `false` as the second argument to `withLoggerExcept()` or `withLoggerExceptError()`.
 
-The filter receives an array with the message at index `0`, the level at index `1`, and the category at index `2`. Returning `false` drops the log.
+The filter receives an array with the message at index `0`, the level at index `1`, and the category at index `2`. For an exception, index `0` is the exception object, so cast it to a string before matching. Returning `false` drops the log.
 
 For example:
 

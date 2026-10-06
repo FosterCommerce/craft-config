@@ -35,6 +35,7 @@ class AppConfigBuilder
 	 */
 	public const DEFAULT_EXCLUDE_ERROR_MESSAGE_PATTERNS = [
 		'/^(.*User is not authorized to perform this action).*$/',
+		'/Invalid element UUID: /',
 	];
 
 	/**
@@ -89,12 +90,12 @@ class AppConfigBuilder
 	];
 
 	/**
-	 * @var callable(string[]): bool
+	 * @var callable(array<int, mixed>): bool
 	 */
 	private $loggerFilterFn;
 
 	/**
-	 * @var callable(string[]): bool
+	 * @var callable(array<int, mixed>): bool
 	 */
 	private $loggerFilterErrorFn;
 
@@ -223,7 +224,7 @@ class AppConfigBuilder
 	 *
 	 * Returning false from the filter function will exclude the log message from error logs.
 	 *
-	 * @param callable(string[]): bool $filterFn
+	 * @param callable(array<int, mixed>): bool $filterFn
 	 * @return $this
 	 */
 	public function withLoggerFilterFn(callable $filterFn): self
@@ -238,7 +239,7 @@ class AppConfigBuilder
 	 *
 	 * Returning false from the filter function will exclude the log message from logs.
 	 *
-	 * @param callable(string[]): bool $filterFn
+	 * @param callable(array<int, mixed>): bool $filterFn
 	 * @return $this
 	 */
 	public function withLoggerFilterErrorFn(callable $filterFn): self
